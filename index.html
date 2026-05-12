@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Dagime Dawit | Future Football Star</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: #f4f4f4;
+            color: #333;
+        }
+
+        nav {
+            background: #1e2a3a;
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #f39c12;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #f39c12;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .profile-img {
+            flex: 1;
+            text-align: center;
+        }
+
+        .profile-img img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #f39c12;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .hero-text {
+            flex: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-text h1 span {
+            color: #f39c12;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #f39c12;
+            color: #1e2a3a;
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background: #e67e22;
+            transform: scale(1.02);
+        }
+
+        .about-card, .service-card, .contact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .about-card h2, .service-card h2, .contact-card h2 {
+            color: #1e2a3a;
+            border-left: 5px solid #f39c12;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .school-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .school-list li {
+            background: #f9f9f9;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            border-radius: 10px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .service-item {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .service-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .contact-form button {
+            background: #f39c12;
+            color: #1e2a3a;
+            border: none;
+            cursor: pointer;
+        }
+
+        .contact-info {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 15px;
+        }
+
+        .contact-info p {
+            margin: 0.75rem 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-info strong {
+            color: #1e2a3a;
+        }
+
+        .warning-banner {
+            background: #ffeb3b;
+            color: #333;
+            padding: 0.75rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: bold;
+            border-left: 5px solid #f39c12;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #1e2a3a;
+            color: white;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">Dagime <span>Dawit</span></div>
+        <ul class="nav-links">
+            <li><a class="nav-link active" data-page="home">Home</a></li>
+            <li><a class="nav-link" data-page="about">About</a></li>
+            <li><a class="nav-link" data-page="services">Services</a></li>
+            <li><a class="nav-link" data-page="contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- HOME PAGE -->
+    <div id="home" class="page active-page">
+        <div class="hero">
+            <div class="profile-img">
+                <img src="dagi.jpg" alt="Dagime Dawit profile photo" onerror="this.src='https://via.placeholder.com/250?text=Dagime+Dawit'">
+            </div>
+            <div class="hero-text">
+                <h1>Dagime <span>Dawit</span></h1>
+                <p class="tagline">⚽ Grade 11 Natural Science Student | Future Great Footballer</p>
+                <p>Based at Bori Secondary School, Ethiopia. From Yka Tafo (grades 1-6) to Burka Bori (grades 7-8), now chasing my dream on the pitch. With the heart of a lion and the mind of a scientist, I train to become a professional footballer.</p>
+                <button class="btn" data-page="contact">Contact Me →</button>
+            </div>
+        </div>
+
+        <div class="about-card" style="margin-top: 2rem;">
+            <h2>Quick Facts</h2>
+            <p><strong>🎓 Education:</strong> Grade 11 Natural Science, Bori Secondary School</p>
+            <p><strong>👨‍👩‍👧‍👦 Family:</strong> 2 brothers & 2 sisters – my biggest support system</p>
+            <p><strong>🌟 Dream:</strong> To become a <strong>great footballer</strong> and represent my country</p>
+            <p><strong>📚 Science + Football:</strong> I use biology & physics to improve my game</p>
+        </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <div class="about-card">
+            <h2>📖 My Journey</h2>
+            <p>My name is <strong>Dagime Dawit</strong>. I was born with a ball at my feet and a dream in my heart. I started school in Yka Tafo (grades 1-6), then moved to Burka Bori for grades 7-8. Now I am proudly studying Natural Science in grade 11 at <strong>Bori Secondary School</strong>.</p>
+            <p>Living with 2 brothers and 2 sisters taught me teamwork, resilience, and how to fight for what I want. Every day I balance chemistry, physics, and biology with intense football training.</p>
+            <h3>🏫 Schools I attended:</h3>
+            <ul class="school-list">
+                <li>📍 Yka Tafo (Grade 1 - 6)</li>
+                <li>📍 Burka Bori (Grade 7 - 8)</li>
+                <li>📍 Bori Secondary School (Grade 9 - 11, currently)</li>
+            </ul>
+            <h3>⚽ Why football?</h3>
+            <p>Football is not just a sport – it's my language. I want to inspire young Ethiopians and show that you can be both a science student and a professional athlete. My goal is to play for top clubs and the national team.</p>
+        </div>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page">
+        <div class="service-card">
+            <h2>⚡ Services & Football Skills</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-icon">⚽</div>
+                    <h3>Ball Control</h3>
+                    <p>Elite first touch, dribbling under pressure, and tight space control.</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">🏃</div>
+                    <h3>Speed & Agility</h3>
+                    <p>Explosive acceleration, quick direction changes, and stamina training.</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">🧠</div>
+                    <h3>Game Intelligence</h3>
+                    <p>Tactical awareness, positioning, and decision making from science mindset.</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">🎯</div>
+                    <h3>Shooting & Passing</h3>
+                    <p>Precision finishing, long balls, and creative assists.</p>
+                </div>
+            </div>
+            <p style="margin-top: 1.5rem;"><strong>Looking for a dedicated, hardworking player for trials or local team?</strong> I am available for scouting, practice matches, and youth academies.</p>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE WITH REAL INFO -->
+    <div id="contact" class="page">
+        <div class="contact-card">
+            <div class="warning-banner">
+                ⚠️ WARNING: This page contains real personal contact info. Only share this file with trusted coaches or scouts. Never post publicly online.
+            </div>
+            <h2>📞 Contact Me Directly</h2>
+            <div class="contact-info">
+                <p>📞 <strong>Phone / WhatsApp:</strong> <a href="tel:+251900320306" style="color:#f39c12; text-decoration:none;">+251 90 032 0306</a></p>
+                <p>📧 <strong>Email:</strong> <a href="mailto:dagi12@gmail.com" style="color:#f39c12; text-decoration:none;">dagi12@gmail.com</a></p>
+                <p>📱 <strong>Telegram:</strong> <a href="https://t.me/Dagi_2drippy" style="color:#f39c12; text-decoration:none;" target="_blank">@Dagi_2drippy</a> (Click to message)</p>
+                <p>📷 <strong>Instagram:</strong> <a href="#" style="color:#f39c12; text-decoration:none;">@dagime_dawit</a> (Add your real IG handle here)</p>
+            </div>
+            
+            <form class="contact-form" id="demoForm">
+                <h3>Send a message directly</h3>
+                <input type="text" placeholder="Your Name" required id="senderName">
+                <input type="email" placeholder="Your Email" required id="senderEmail">
+                <textarea rows="4" placeholder="Tell me about trial opportunities, training, or scouting..." required id="messageText"></textarea>
+                <button type="submit" class="btn">Send Message (Demo)</button>
+                <p style="font-size: 0.8rem; margin-top: 0.5rem;">📬 This is a demo form. To receive real emails, you need to connect it to a backend service like Formspree. Your contacts are listed above for direct reach.</p>
+            </form>
+            
+            <p style="margin-top: 1rem; text-align: center; background: #1e2a3a; color: white; padding: 0.75rem; border-radius: 10px;">
+                ⚡ Coaches & Scouts: I'm ready for trials. Call or Telegram me directly.
+            </p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Dagime Dawit — Future Great Footballer. Built with passion from Bori Secondary School, Ethiopia.</p>
+    <p style="font-size: 0.8rem; margin-top: 0.5rem;">⚽ Grade 11 Natural Science | Dream big, work hard</p>
+</footer>
+
+<script>
+    const pages = document.querySelectorAll('.page');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function showPage(pageId) {
+        pages.forEach(page => {
+            page.classList.remove('active-page');
+        });
+        document.getElementById(pageId).classList.add('active-page');
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if(link.getAttribute('data-page') === pageId) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const pageId = link.getAttribute('data-page');
+            showPage(pageId);
+        });
+    });
+
+    const navButtons = document.querySelectorAll('[data-page]');
+    navButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const pageId = btn.getAttribute('data-page');
+            if(pageId) showPage(pageId);
+        });
+    });
+
+    document.getElementById('demoForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('senderName')?.value || 'Someone';
+        alert(`📧 Thanks ${name}! Your message would be sent to dagi12@gmail.com\n\nReal contacts: +251 90 032 0306 | Telegram: @Dagi_2drippy\n\n(To make form actually work, use Formspree or EmailJS)`);
+    });
+</script>
+</body>
+</html>
